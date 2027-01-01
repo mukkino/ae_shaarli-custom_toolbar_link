@@ -11,8 +11,6 @@ Customise the link text, destination, tooltip, position, appearance and navigati
 
 Whether you want to provide a convenient way back to your main website, integrate your bookmark collection with your blog or link to another online service, AE Toolbar Link gives you complete control over how your custom navigation link appears and behaves.
 
-Developed by **Fabio Lichinchi (mukka)**.
-
 🌐 [Official Project Page](https://alterego.cc/wp/software/ae_shaarli-url_extern/) · [Releases](https://github.com/mukkino/ae_shaarli-toolbar_link/releases) · [Report an Issue](https://github.com/mukkino/ae_shaarli-toolbar_link/issues)
 
 ---
