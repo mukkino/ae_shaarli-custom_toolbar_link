@@ -1036,17 +1036,6 @@ Please [open an issue](https://github.com/mukkino/ae_shaarli-toolbar_link/issues
 
 Remove any sensitive information, private URLs or credentials before submitting your report.
 
-## 🔗 Related Links
-
-- [Official AE Toolbar Link Project Page](https://alterego.cc/wp/software/ae_shaarli-url_extern/)
-- [Download the Latest Release](https://github.com/mukkino/ae_shaarli-toolbar_link/releases/latest)
-- [GitHub Repository](https://github.com/mukkino/ae_shaarli-toolbar_link)
-- [Release History](CHANGELOG.md)
-- [Testing and Validation](TESTING.md)
-- [Shaarli Documentation](https://shaarli.readthedocs.io/)
-- [Shaarli on GitHub](https://github.com/shaarli/Shaarli)
-- [AlterEgo.cc](https://alterego.cc/)
-
 ## 📄 License
 
 This project is released under [The Unlicense](https://github.com/mukkino/ae_shaarli-toolbar_link/blob/main/LICENSE).
