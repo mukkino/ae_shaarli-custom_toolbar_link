@@ -1,0 +1,296 @@
+/*
+ * Custom Toolbar Link for Shaarli v0.16.x
+ * Version 2.2.0
+ *
+ * The link is rendered by Shaarli's native toolbar placeholder, then moved by JS
+ * according to a semantic position.
+ */
+
+#ae-toolbar-link {
+    white-space: nowrap;
+}
+
+/* Colour/style preset: theme. Keep current Shaarli theme styling; only avoid wrapping. */
+#ae-toolbar-link.ae-toolbar-link-style-theme {
+    white-space: nowrap;
+}
+
+/* Auto contrast. JS adds either .ae-toolbar-link-auto-light-bg or .ae-toolbar-link-auto-dark-bg. */
+#ae-toolbar-link.ae-toolbar-link-style-auto.ae-toolbar-link-auto-dark-bg,
+#ae-toolbar-link.ae-toolbar-link-style-auto.ae-toolbar-link-auto-dark-bg:link,
+#ae-toolbar-link.ae-toolbar-link-style-auto.ae-toolbar-link-auto-dark-bg:visited {
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+#ae-toolbar-link.ae-toolbar-link-style-auto.ae-toolbar-link-auto-light-bg,
+#ae-toolbar-link.ae-toolbar-link-style-auto.ae-toolbar-link-auto-light-bg:link,
+#ae-toolbar-link.ae-toolbar-link-style-auto.ae-toolbar-link-auto-light-bg:visited {
+    color: #111111 !important;
+    text-decoration: none !important;
+}
+
+#ae-toolbar-link.ae-toolbar-link-style-auto:hover,
+#ae-toolbar-link.ae-toolbar-link-style-auto:focus {
+    text-decoration: none !important;
+    background: rgba(127, 127, 127, 0.18) !important;
+}
+
+/* Solid readable text colours. */
+#ae-toolbar-link.ae-toolbar-link-style-white,
+#ae-toolbar-link.ae-toolbar-link-style-white:link,
+#ae-toolbar-link.ae-toolbar-link-style-white:visited {
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+#ae-toolbar-link.ae-toolbar-link-style-bold-white,
+#ae-toolbar-link.ae-toolbar-link-style-bold-white:link,
+#ae-toolbar-link.ae-toolbar-link-style-bold-white:visited {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+}
+
+#ae-toolbar-link.ae-toolbar-link-style-black,
+#ae-toolbar-link.ae-toolbar-link-style-black:link,
+#ae-toolbar-link.ae-toolbar-link-style-black:visited {
+    color: #000000 !important;
+    text-decoration: none !important;
+}
+
+#ae-toolbar-link.ae-toolbar-link-style-dark,
+#ae-toolbar-link.ae-toolbar-link-style-dark:link,
+#ae-toolbar-link.ae-toolbar-link-style-dark:visited {
+    color: #111827 !important;
+    text-decoration: none !important;
+}
+
+#ae-toolbar-link.ae-toolbar-link-style-light,
+#ae-toolbar-link.ae-toolbar-link-style-light:link,
+#ae-toolbar-link.ae-toolbar-link-style-light:visited {
+    color: #f8fafc !important;
+    text-decoration: none !important;
+}
+
+#ae-toolbar-link.ae-toolbar-link-style-muted-light,
+#ae-toolbar-link.ae-toolbar-link-style-muted-light:link,
+#ae-toolbar-link.ae-toolbar-link-style-muted-light:visited {
+    color: #e5e7eb !important;
+    text-decoration: none !important;
+}
+
+#ae-toolbar-link.ae-toolbar-link-style-muted-dark,
+#ae-toolbar-link.ae-toolbar-link-style-muted-dark:link,
+#ae-toolbar-link.ae-toolbar-link-style-muted-dark:visited {
+    color: #374151 !important;
+    text-decoration: none !important;
+}
+
+/* Accent colours chosen to stay reasonably readable on light/dark themes when selected intentionally. */
+#ae-toolbar-link.ae-toolbar-link-style-blue,
+#ae-toolbar-link.ae-toolbar-link-style-blue:link,
+#ae-toolbar-link.ae-toolbar-link-style-blue:visited {
+    color: #2563eb !important;
+    text-decoration: none !important;
+}
+
+#ae-toolbar-link.ae-toolbar-link-style-cyan,
+#ae-toolbar-link.ae-toolbar-link-style-cyan:link,
+#ae-toolbar-link.ae-toolbar-link-style-cyan:visited {
+    color: #0891b2 !important;
+    text-decoration: none !important;
+}
+
+#ae-toolbar-link.ae-toolbar-link-style-green,
+#ae-toolbar-link.ae-toolbar-link-style-green:link,
+#ae-toolbar-link.ae-toolbar-link-style-green:visited {
+    color: #16a34a !important;
+    text-decoration: none !important;
+}
+
+#ae-toolbar-link.ae-toolbar-link-style-yellow,
+#ae-toolbar-link.ae-toolbar-link-style-yellow:link,
+#ae-toolbar-link.ae-toolbar-link-style-yellow:visited {
+    color: #facc15 !important;
+    text-decoration: none !important;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+}
+
+#ae-toolbar-link.ae-toolbar-link-style-orange,
+#ae-toolbar-link.ae-toolbar-link-style-orange:link,
+#ae-toolbar-link.ae-toolbar-link-style-orange:visited {
+    color: #f97316 !important;
+    text-decoration: none !important;
+}
+
+#ae-toolbar-link.ae-toolbar-link-style-red,
+#ae-toolbar-link.ae-toolbar-link-style-red:link,
+#ae-toolbar-link.ae-toolbar-link-style-red:visited {
+    color: #dc2626 !important;
+    text-decoration: none !important;
+}
+
+#ae-toolbar-link.ae-toolbar-link-style-purple,
+#ae-toolbar-link.ae-toolbar-link-style-purple:link,
+#ae-toolbar-link.ae-toolbar-link-style-purple:visited {
+    color: #9333ea !important;
+    text-decoration: none !important;
+}
+
+/* Common hover for text colour styles. */
+#ae-toolbar-link.ae-toolbar-link-style-white:hover,
+#ae-toolbar-link.ae-toolbar-link-style-white:focus,
+#ae-toolbar-link.ae-toolbar-link-style-bold-white:hover,
+#ae-toolbar-link.ae-toolbar-link-style-bold-white:focus,
+#ae-toolbar-link.ae-toolbar-link-style-black:hover,
+#ae-toolbar-link.ae-toolbar-link-style-black:focus,
+#ae-toolbar-link.ae-toolbar-link-style-dark:hover,
+#ae-toolbar-link.ae-toolbar-link-style-dark:focus,
+#ae-toolbar-link.ae-toolbar-link-style-light:hover,
+#ae-toolbar-link.ae-toolbar-link-style-light:focus,
+#ae-toolbar-link.ae-toolbar-link-style-muted-light:hover,
+#ae-toolbar-link.ae-toolbar-link-style-muted-light:focus,
+#ae-toolbar-link.ae-toolbar-link-style-muted-dark:hover,
+#ae-toolbar-link.ae-toolbar-link-style-muted-dark:focus,
+#ae-toolbar-link.ae-toolbar-link-style-blue:hover,
+#ae-toolbar-link.ae-toolbar-link-style-blue:focus,
+#ae-toolbar-link.ae-toolbar-link-style-cyan:hover,
+#ae-toolbar-link.ae-toolbar-link-style-cyan:focus,
+#ae-toolbar-link.ae-toolbar-link-style-green:hover,
+#ae-toolbar-link.ae-toolbar-link-style-green:focus,
+#ae-toolbar-link.ae-toolbar-link-style-yellow:hover,
+#ae-toolbar-link.ae-toolbar-link-style-yellow:focus,
+#ae-toolbar-link.ae-toolbar-link-style-orange:hover,
+#ae-toolbar-link.ae-toolbar-link-style-orange:focus,
+#ae-toolbar-link.ae-toolbar-link-style-red:hover,
+#ae-toolbar-link.ae-toolbar-link-style-red:focus,
+#ae-toolbar-link.ae-toolbar-link-style-purple:hover,
+#ae-toolbar-link.ae-toolbar-link-style-purple:focus {
+    text-decoration: none !important;
+    background: rgba(127, 127, 127, 0.18) !important;
+}
+
+/* Button presets. */
+#ae-toolbar-link.ae-toolbar-link-style-button,
+#ae-toolbar-link.ae-toolbar-link-style-button:link,
+#ae-toolbar-link.ae-toolbar-link-style-button:visited,
+#ae-toolbar-link.ae-toolbar-link-style-button-light,
+#ae-toolbar-link.ae-toolbar-link-style-button-light:link,
+#ae-toolbar-link.ae-toolbar-link-style-button-light:visited,
+#ae-toolbar-link.ae-toolbar-link-style-button-dark,
+#ae-toolbar-link.ae-toolbar-link-style-button-dark:link,
+#ae-toolbar-link.ae-toolbar-link-style-button-dark:visited {
+    font-weight: 700 !important;
+    text-decoration: none !important;
+}
+
+#ae-toolbar-link.ae-toolbar-link-style-button {
+    color: #ffffff !important;
+    margin: 0.35rem 0.35rem !important;
+    padding: 0.45rem 0.75rem !important;
+    border: 1px solid rgba(255, 255, 255, 0.55) !important;
+    border-radius: 4px !important;
+    line-height: 1 !important;
+}
+
+#ae-toolbar-link.ae-toolbar-link-style-button-light {
+    color: #111827 !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    margin: 0.35rem 0.35rem !important;
+    padding: 0.45rem 0.75rem !important;
+    border: 1px solid rgba(17, 24, 39, 0.25) !important;
+    border-radius: 4px !important;
+    line-height: 1 !important;
+}
+
+#ae-toolbar-link.ae-toolbar-link-style-button-dark {
+    color: #ffffff !important;
+    background: rgba(17, 24, 39, 0.92) !important;
+    margin: 0.35rem 0.35rem !important;
+    padding: 0.45rem 0.75rem !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+    border-radius: 4px !important;
+    line-height: 1 !important;
+}
+
+#ae-toolbar-link.ae-toolbar-link-style-button:hover,
+#ae-toolbar-link.ae-toolbar-link-style-button:focus,
+#ae-toolbar-link.ae-toolbar-link-style-button-light:hover,
+#ae-toolbar-link.ae-toolbar-link-style-button-light:focus,
+#ae-toolbar-link.ae-toolbar-link-style-button-dark:hover,
+#ae-toolbar-link.ae-toolbar-link-style-button-dark:focus {
+    filter: brightness(1.08) !important;
+}
+
+/* Font weight formatting. */
+#ae-toolbar-link.ae-toolbar-link-weight-normal { font-weight: normal !important; }
+#ae-toolbar-link.ae-toolbar-link-weight-bold { font-weight: bold !important; }
+#ae-toolbar-link.ae-toolbar-link-weight-lighter { font-weight: lighter !important; }
+#ae-toolbar-link.ae-toolbar-link-weight-bolder { font-weight: bolder !important; }
+#ae-toolbar-link.ae-toolbar-link-weight-100 { font-weight: 100 !important; }
+#ae-toolbar-link.ae-toolbar-link-weight-200 { font-weight: 200 !important; }
+#ae-toolbar-link.ae-toolbar-link-weight-300 { font-weight: 300 !important; }
+#ae-toolbar-link.ae-toolbar-link-weight-400 { font-weight: 400 !important; }
+#ae-toolbar-link.ae-toolbar-link-weight-500 { font-weight: 500 !important; }
+#ae-toolbar-link.ae-toolbar-link-weight-600 { font-weight: 600 !important; }
+#ae-toolbar-link.ae-toolbar-link-weight-700 { font-weight: 700 !important; }
+#ae-toolbar-link.ae-toolbar-link-weight-800 { font-weight: 800 !important; }
+#ae-toolbar-link.ae-toolbar-link-weight-900 { font-weight: 900 !important; }
+
+/* Italic formatting. */
+#ae-toolbar-link.ae-toolbar-link-italic-normal { font-style: normal !important; }
+#ae-toolbar-link.ae-toolbar-link-italic-italic { font-style: italic !important; }
+
+/* Underline formatting. */
+#ae-toolbar-link.ae-toolbar-link-underline-none,
+#ae-toolbar-link.ae-toolbar-link-underline-none:hover,
+#ae-toolbar-link.ae-toolbar-link-underline-none:focus {
+    text-decoration: none !important;
+}
+
+#ae-toolbar-link.ae-toolbar-link-underline-hover {
+    text-decoration: none !important;
+}
+
+#ae-toolbar-link.ae-toolbar-link-underline-hover:hover,
+#ae-toolbar-link.ae-toolbar-link-underline-hover:focus {
+    text-decoration: underline !important;
+}
+
+#ae-toolbar-link.ae-toolbar-link-underline-always,
+#ae-toolbar-link.ae-toolbar-link-underline-always:hover,
+#ae-toolbar-link.ae-toolbar-link-underline-always:focus {
+    text-decoration: underline !important;
+}
+
+/* Text case formatting. */
+#ae-toolbar-link.ae-toolbar-link-case-normal { text-transform: none !important; }
+#ae-toolbar-link.ae-toolbar-link-case-uppercase { text-transform: uppercase !important; }
+#ae-toolbar-link.ae-toolbar-link-case-lowercase { text-transform: lowercase !important; }
+#ae-toolbar-link.ae-toolbar-link-case-capitalize { text-transform: capitalize !important; }
+
+/* Size formatting. */
+#ae-toolbar-link.ae-toolbar-link-size-small { font-size: 0.9em !important; }
+#ae-toolbar-link.ae-toolbar-link-size-normal { font-size: 1em !important; }
+#ae-toolbar-link.ae-toolbar-link-size-large { font-size: 1.12em !important; }
+
+/* Position: center. Opt-in because it may overlap on narrow screens. */
+.ae-toolbar-link-centered-parent {
+    position: relative !important;
+}
+
+#ae-toolbar-link-item.ae-toolbar-link-centered {
+    position: absolute !important;
+    left: 50% !important;
+    top: 0 !important;
+    transform: translateX(-50%) !important;
+    z-index: 50 !important;
+}
+
+@media (max-width: 700px) {
+    #ae-toolbar-link-item.ae-toolbar-link-centered {
+        position: static !important;
+        transform: none !important;
+    }
+}
