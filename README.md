@@ -1035,15 +1035,3 @@ Please [open an issue](https://github.com/mukkino/ae_shaarli-toolbar_link/issues
 - Screenshots where appropriate
 
 Remove any sensitive information, private URLs or credentials before submitting your report.
-
-## 📄 License
-
-This project is released under [The Unlicense](https://github.com/mukkino/ae_shaarli-toolbar_link/blob/main/LICENSE).
-
-Free to use, modify, distribute and integrate into your own projects.
-
----
-
-**AE Toolbar Link for Shaarli**  
-Developed by [Fabio Lichinchi (mukka)](https://github.com/mukkino)  
-[AlterEgo.cc](https://alterego.cc/wp/software/ae_shaarli-url_extern/) · 2026
